@@ -1,0 +1,60 @@
+:root { --tua: #0f3d2e; --hijau: #198754; }
+html { scroll-behavior: smooth; }
+body { font-family: Poppins, sans-serif; background: #f7faf8; display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
+
+/* navbar & footer */
+.navbar, footer { background: var(--tua); color: #fff; }
+.navbar-brand span { color: #5fd39a; }
+.navbar .nav-link.active { font-weight: 600; border-bottom: 2px solid #5fd39a; }
+footer { margin-top: 4rem; padding: 2rem 0; }
+footer a { color: #fff; }
+
+h1 span, h2 span { color: var(--hijau); }
+h2 { font-weight: 700; margin-bottom: 1.5rem; }
+.judul { font-weight: 700; }
+section { padding-top: 3rem; }
+
+.btn-hijau { background: var(--hijau); color: #fff; font-weight: 600; }
+.btn-hijau:hover, .btn-hijau:focus { background: #126c43; color: #fff; }
+.nav-pills .nav-link { color: var(--tua); }
+.nav-pills .nav-link.active { background: var(--hijau); }
+
+/* hero & foto */
+.hero {
+  min-height: calc(100vh - 72px);
+  display: flex;
+  align-items: center;
+  padding: 4rem 0;
+  color: #fff;
+  background:
+    linear-gradient(90deg, #0f3d2ed9, #0f3d2e33),
+    url('../gambar/fitnes.jpg') center / cover no-repeat var(--tua);
+}
+.hero h1 { font-weight: 700; font-size: clamp(2rem, 6vw, 3.5rem); }
+.foto { height: 220px; overflow: hidden; background: linear-gradient(135deg, var(--hijau), var(--tua)); }
+.foto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+.tinggi { height: 340px; border-radius: 12px; }
+
+.kotak { background: #e6f4ec; border-radius: 8px; padding: 1rem; }
+.kartu { background: #fff; border-radius: 12px; box-shadow: 0 4px 16px #0f3d2e1a; overflow: hidden; }
+.kartu:hover .foto img { transform: scale(1.07); }
+.angka { font-size: 1.5rem; font-weight: 700; color: var(--hijau); }
+.formulir { max-width: 760px; }
+th { white-space: nowrap; }
+.progress-bar { background: var(--hijau); }
+
+/* animasi */
+.hero .container > * { animation: naik .8s ease both; }
+.hero p { animation-delay: .2s; }
+.hero .btn { animation-delay: .4s; }
+@keyframes naik { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+
+/* responsif (smartphone) */
+@media (max-width: 576px) {
+  .hero { padding: 4rem 0; }
+  .tinggi { height: 220px; }
+  table { font-size: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+@media print { .navbar, footer { display: none; } }
